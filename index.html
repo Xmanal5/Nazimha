@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظمها - Nazimha</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #0084ff;
+            --gradient-blue: linear-gradient(180deg, #00c6ff 0%, #0072ff 100%);
+            --bg-color: #f7f9fc;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        nav {
+            background: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .logo-text {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            white-space: nowrap;
+        }
+
+        .hero-section {
+            background: var(--gradient-blue);
+            min-height: 280px;
+            padding: 50px 20px 90px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            border-bottom-left-radius: 50% 20px;
+            border-bottom-right-radius: 50% 20px;
+        }
+
+        .hero-section h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin: 0;
+            font-weight: 800;
+        }
+
+        .hero-section p {
+            font-size: clamp(0.95rem, 2.3vw, 1.15rem);
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        /* Form Container */
+        .main-container {
+            width: 100%;
+            max-width: 760px;
+            margin: -70px auto 40px;
+            padding: 0 clamp(16px, 4vw, 35px);
+        }
+
+        .form-card {
+            background: var(--white);
+            border-radius: 30px;
+            padding: clamp(24px, 4vw, 40px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .form-title {
+            color: var(--primary-blue);
+            font-size: clamp(1.25rem, 3vw, 1.6rem);
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-right: 4px solid var(--primary-blue);
+            padding-right: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-align: right;
+        }
+
+        input,
+        select {
+            width: 100%;
+            min-height: 54px;
+            padding: 14px 15px;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            background-color: #fcfcfc;
+            font-family: inherit;
+            font-size: 16px;
+            color: #555;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        select {
+            background-image: linear-gradient(45deg, transparent 50%, #888 50%), linear-gradient(135deg, #888 50%, transparent 50%);
+            background-position: left 18px center, left 12px center;
+            background-size: 6px 6px, 6px 6px;
+            background-repeat: no-repeat;
+            padding-left: 38px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.10);
+        }
+
+        .btn-submit {
+            width: 100%;
+            min-height: 56px;
+            padding: 16px;
+            background: var(--gradient-blue);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 24px;
+            box-shadow: 0 5px 15px rgba(0, 114, 255, 0.3);
+            font-family: inherit;
+            touch-action: manipulation;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        #ticketArea {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 0.5s;
+        }
+
+        .ticket {
+            background: #fff;
+            border: 2px dashed var(--primary-blue);
+            border-radius: 20px;
+            padding: clamp(18px, 4vw, 28px);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .main-container {
+                max-width: 680px;
+            }
+
+            .hero-section {
+                min-height: 260px;
+                padding-bottom: 85px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                justify-content: center;
+                text-align: center;
+                padding: 14px 16px;
+            }
+
+            .nav-links {
+                order: 2;
+                width: 100%;
+                font-size: 0.85rem;
+            }
+
+            .logo-text {
+                font-size: 1.05rem;
+            }
+
+            .hero-section {
+                min-height: 230px;
+                padding: 38px 18px 82px;
+                border-bottom-left-radius: 35% 18px;
+                border-bottom-right-radius: 35% 18px;
+            }
+
+            .main-container {
+                margin-top: -60px;
+                padding: 0 14px 28px;
+            }
+
+            .form-card {
+                border-radius: 24px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+        }
+
+        @media (min-width: 601px) and (max-width: 1024px) {
+            .main-container {
+                max-width: 720px;
+            }
+
+            .form-card {
+                padding: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-links">الرئيسية • حجوزاتي</div>
+        <div class="logo-text">NAZIMHA | نظمها</div>
+    </nav>
+
+    <div class="hero-section">
+        <h1>منصة نظمها</h1>
+        <p>نظام حجز مواعيد الاختبارات بكل مرونة</p>
+    </div>
+
+    <div class="main-container">
+        <form class="form-card" id="bookingForm" onsubmit="confirmBooking(event)">
+            <div class="form-title">حجز موعد جديد 📝</div>
+
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label>اسم الطالب</label>
+                    <input type="text" id="name" placeholder="مثلاً: ناصر الثبيتي">
+                </div>
+
+                <div class="form-group">
+                    <label>الرقم التدريبي</label>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" id="trainingID"
+                        placeholder="أدخل رقمك التدريبي">
+                </div>
+
+                <div class="form-group">
+                    <label>المادة</label>
+                    <select id="subject">
+                        <option value="">اختر المادة</option>
+                        <option>دراسات إسلامية</option>
+                        <option>تطبيقات الحاسب</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>الأستاذة المشرفة</label>
+                    <select id="teacher">
+                        <option value="">اختر الأستاذة</option>
+                        <option>أ. هنادي</option>
+                        <option>أ. منال</option>
+                        <option>أ. غزوة</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>تاريخ الاختبار</label>
+                    <select id="examDate">
+                        <option value="">حدد التاريخ</option>
+                        <option>2026-05-11</option>
+                        <option>2026-05-12</option>
+                        <option>2026-05-14</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn-submit">تأكيد الحجز الآن</button>
+        </form>
+
+        <!-- Ticket Section -->
+        <div id="ticketArea">
+            <div class="ticket">
+                <h3 style="color: var(--primary-blue);">تم الحجز بنجاح!</h3>
+                <div id="ticketDetails" style="text-align: right; line-height: 2;"></div>
+                <button class="btn-submit" style="background: #333;" onclick="window.location.reload()">حجز
+                    جديد</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function confirmBooking(event) {
+            if (event) event.preventDefault();
+            const name = document.getElementById('name').value;
+            const id = document.getElementById('trainingID').value;
+            const sub = document.getElementById('subject').value;
+            const teacher = document.getElementById('teacher').value;
+            const date = document.getElementById('examDate').value;
+
+            if (!name || !id || !sub || !teacher || !date) {
+                alert("يرجى تعبئة كافة الخانات");
+                return;
+            }
+
+            document.getElementById('bookingForm').style.display = 'none';
+            document.getElementById('ticketArea').style.display = 'block';
+
+            const seatNumber = Math.floor(Math.random() * 30) + 1;
+
+            document.getElementById('ticketDetails').innerHTML = `
+            <b>الاسم:</b> ${name} <br>
+            <b>الرقم:</b> ${id} <br>
+            <b>المادة:</b> ${sub} <br>
+            <b>الأستاذة:</b> ${teacher} <br>
+            <b>التاريخ:</b> ${date} <br>
+            <div style="background: #eef6ff; padding: 10px; border-radius: 10px; margin-top: 10px; text-align: center;">
+                <b style="color: #0072ff;">رقم المقعد: ${seatNumber}</b>
+            </div>
+        `;
+        }
+    </script>
+
+</body>
+
+</html>
